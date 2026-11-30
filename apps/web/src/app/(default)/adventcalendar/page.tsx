@@ -8,7 +8,7 @@ export default function Adventcalendar() {
     <main className="min-h-screen dark:bg-black bg-white p-4 ">
       
       <div>
-        <h1 className="mb-4 text-center text-3x1 font-bold dark:text-white text-black">
+        <h1 className="mb-4 text-center text-3x1 font-bold text-xl text-[#a84d45]">
           Julekalender
         </h1>
         <p></p>
