@@ -93,7 +93,7 @@ function Julequiz({ sporsmaal, storageKey, checkDate = false }: JulequizProps) {
           key={alt}
           onClick={() => velg(i)}
           disabled={harSvart}
-          className={`rounded p-2 text-left ${svarFarge(i)}`}
+          className={`rounded p-2 text-left hover:bg-gray-200 ${svarFarge(i)}`}
         >
           {harSvart && i === gjeldende.riktig && "✓ "}
           {harSvart && i === valgt && i !== gjeldende.riktig && "✗ "}
