@@ -228,6 +228,10 @@ export const headerRoutes: Array<Route> = [
       },
     ],
   },
+  {
+    label: "Julekalender",
+    href: "/adventcalendar",
+  }
 ];
 
 const contactUsRoutes = new RouteGroup("", { label: "Kontakt oss ☎️" })
