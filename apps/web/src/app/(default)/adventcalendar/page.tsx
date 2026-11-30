@@ -13,7 +13,7 @@ export default function Adventcalendar() {
         </h1>
         <p></p>
         <div className="mx-auto max-w-3xl">
-          <Kalender />
+          <Kalender/>
         </div>
       </div>
       
