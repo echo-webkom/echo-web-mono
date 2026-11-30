@@ -6,6 +6,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import { hentDato, kanApnes } from "../dato";
 
 export type Kategori = "liten" | "medium" | "stor" | "lucia" | "julaften";
 
@@ -33,24 +34,32 @@ export interface ILukeEgenskaper {
   kategori: Kategori;
 }
 
-
-export function Luke({ dag, innhold, kategori}: ILukeEgenskaper){
+export function Luke({ dag, innhold, kategori }: ILukeEgenskaper) {
   const [erÅpnet, setErÅpnet] = useState(false);
+  const [erLåst, setErLåst] = useState(true); // starter låst, riktig verdi settes i nettleseren
+  const [visMelding, setVisMelding] = useState(false);
+
+  // Sjekk datoen når komponenten er lastet i nettleseren
+  useEffect(() => {
+    setErLåst(!kanApnes(dag, hentDato()));
+  }, [dag]);
+
+  // Skjul meldingen etter noen sekunder
+  useEffect(() => {
+    if (!visMelding) return;
+    const timer = setTimeout(() => setVisMelding(false), 2500);
+    return () => clearTimeout(timer);
+  }, [visMelding]);
 
   function håndterKlikk() {
-    
-    let dato = true; //let dato: boolean = true men typeskript sjønner typen
-
-    if (dato){
-      setErÅpnet(true);
+    if (erLåst) {
+      setVisMelding(true); // liten melding om å vente
+      return;
     }
-    else{
-      //liten melding om å vente
-    }
-
+    setErÅpnet(true);
   }
 
-  function lukk(){
+  function lukk() {
     setErÅpnet(false);
   }
 
@@ -67,8 +76,9 @@ export function Luke({ dag, innhold, kategori}: ILukeEgenskaper){
     <> 
     <button
       onClick={håndterKlikk}
-      aria-label={`Luke ${dag}`}
-      className={`relative h-full w-full ${kategoriStil[kategori]}`}
+      aria-label={erLåst ? `Luke ${dag}, åpner ${dag}. desember` : `Luke ${dag}`}
+      aria-disabled={erLåst}
+      className={`relative h-full w-full ${kategoriStil[kategori]} ${erLåst ? "opacity-60" : ""}`}
     >
       <img
         src={kategoriBilde[kategori]}
@@ -81,6 +91,17 @@ export function Luke({ dag, innhold, kategori}: ILukeEgenskaper){
         </span>
       </span>
     </button>
+
+
+      {visMelding && (
+       <div
+       role="status"
+       className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-[#5e3f24] px-4 py-2 text-white shadow-lg"
+       >
+       Denne luken åpner {dag}. desember.
+       </div>
+      )}
+
       {erÅpnet && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
           <div className="relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-[#fdf6f6] text-[#8e613c]">
