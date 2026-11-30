@@ -1,7 +1,7 @@
 import Julequiz from "./Julequiz";
 import type {Sporsmaal} from "./Julequiz";
 
-const quizSporsmaal: Sporsmaal[] = [
+const quizSporsmaal: Array<Sporsmaal> = [
   {
     tekst: "Omtrent hvor mange tonn klementiner spises det i Norge hvert år?",
     alternativer: ["10 000", "3000", "18 000", "27 000"],

@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 export interface Sporsmaal {
     tekst: string;
-    alternativer: string[];
+    alternativer: Array<string>;
     riktig: number;
 }
 
 interface JulequizProps{
-    sporsmaal: Sporsmaal[];
+    sporsmaal: Array<Sporsmaal>;
     storageKey: string;
     checkDate?: boolean;
 }
@@ -36,7 +36,7 @@ function Julequiz({sporsmaal, storageKey, checkDate = false}: JulequizProps){
      
        // Lagre state etter hvert forsøk
        useEffect(() => {
-         if (indeks > 0 || valgt != null) {
+         if (indeks > 0 || valgt !== null) {
            localStorage.setItem(
              storageKey,
              JSON.stringify({
