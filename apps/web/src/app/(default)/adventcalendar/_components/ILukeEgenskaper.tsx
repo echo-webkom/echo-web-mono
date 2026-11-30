@@ -7,14 +7,22 @@
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
-type Kategori = "liten" | "medium" | "stor" | "lucia" | "julaften";
+export type Kategori = "liten" | "medium" | "stor" | "lucia" | "julaften";
 
 const kategoriStil: Record<Kategori, String> = { 
-  "liten": "col-span row-span  border-1 ", //stilen på type A
-  "medium": "col-span-1 row-span-2 border-1 ", // stil på type B
-  "stor": "col-span-2 row-span-2 border-1 ", // stil på type C
-  "lucia": "col-span-2 row-span-2 border-1 ", // strl stor
-  "julaften": "col-span-2 row-span-2 border-1 " // strl stor
+  liten: "col-span-1 row-span-1",
+  medium: "col-span-1 row-span-2",
+  stor: "col-span-2 row-span-2",
+  lucia: "col-span-2 row-span-2",
+  julaften: "col-span-2 row-span-2",
+};
+
+const kategoriBilde: Record<Kategori, string> = {
+  liten: "/calendar/litenGave.svg",
+  medium: "/calendar/mellomGave.svg",
+  stor: "/calendar/storGave.svg",
+  lucia: "/calendar/Lucia.svg",
+  julaften: "/calendar/julaften.svg"
 };
 
 
@@ -57,11 +65,22 @@ export function Luke({ dag, innhold, kategori}: ILukeEgenskaper){
 
   return(
     <> 
-      <button 
-        onClick={håndterKlikk}
-        className={`rounded p-2 text-white ${kategoriStil[kategori]}`}> 
+    <button
+      onClick={håndterKlikk}
+      aria-label={`Luke ${dag}`}
+      className={`relative h-full w-full ${kategoriStil[kategori]}`}
+    >
+      <img
+        src={kategoriBilde[kategori]}
+        alt=""
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white font-bold text-[#8e613c]">
           {dag}
-      </button>
+        </span>
+      </span>
+    </button>
       {erÅpnet && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
           <div className="relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-[#fdf6f6] text-[#8e613c]">

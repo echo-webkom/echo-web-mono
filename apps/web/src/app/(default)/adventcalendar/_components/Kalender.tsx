@@ -1,5 +1,7 @@
 import { Luke } from "./ILukeEgenskaper";
 import type { ILukeEgenskaper } from "./ILukeEgenskaper";
+
+
 import Luke01 from "./Luke01";
 import Luke02 from "./Luke02";
 import Luke03 from "./Luke03";
@@ -37,6 +39,8 @@ const luker: ILukeEgenskaper[] = [
   { dag: 23, innhold: "", kategori: "liten" },
   { dag: 24, innhold: "", kategori: "julaften" }
 ]
+
+
 
 export default function Kalender(){
   return(
