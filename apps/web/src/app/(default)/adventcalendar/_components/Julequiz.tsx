@@ -36,7 +36,7 @@ function Julequiz({sporsmaal, storageKey, checkDate = false}: JulequizProps){
      
        // Lagre state etter hvert forsøk
        useEffect(() => {
-         if (indeks > 0 || valgt != null) {
+         if (indeks > 0 || valgt !== null) {
            localStorage.setItem(
              storageKey,
              JSON.stringify({
