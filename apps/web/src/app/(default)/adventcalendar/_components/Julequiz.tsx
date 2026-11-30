@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 export interface Sporsmaal {
     tekst: string;
-    alternativer: string[];
+    alternativer: Array<string>;
     riktig: number;
 }
 
 interface JulequizProps{
-    sporsmaal: Sporsmaal[];
+    sporsmaal: Array<Sporsmaal>;
     storageKey: string;
     checkDate?: boolean;
 }

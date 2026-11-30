@@ -27,7 +27,7 @@ import Luke23 from "./Luke10";
 import Luke24 from "./Luke10";
 
 
-const luker: ILukeEgenskaper[] = [
+const luker: Array<ILukeEgenskaper> = [
   { dag: 11, innhold: <Luke11/>, kategori: "medium" },
   { dag: 1, innhold: <Luke01/>, kategori: "stor" },     
   { dag: 23, innhold: <Luke23/>, kategori: "liten" },
