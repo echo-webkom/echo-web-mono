@@ -32,7 +32,7 @@ const quizSporsmaal: Sporsmaal[] = [
 export default function Luke02(){
   return(
     <div>
-      <Julequiz sporsmaal={quizSporsmaal}/>
+      <Julequiz sporsmaal={quizSporsmaal} storageKey="julekalender-luke04"/>
     </div>
   );
 }

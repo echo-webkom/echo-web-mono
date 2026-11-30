@@ -1,6 +1,6 @@
 
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export interface Sporsmaal {
     tekst: string;
@@ -10,19 +10,49 @@ export interface Sporsmaal {
 
 interface JulequizProps{
     sporsmaal: Sporsmaal[];
+    storageKey: string;
+    checkDate?: boolean;
 }
 
-function Julequiz({sporsmaal}: JulequizProps){
+function Julequiz({sporsmaal, storageKey, checkDate = false}: JulequizProps){
     const [indeks, setIndeks] = useState(0);
     const [valgt, setValgt] = useState<number | null>(null);
     const [poeng, setPoeng] = useState(0);
 
     const gjeldende = sporsmaal[indeks];
+    
+       // Last lagret state ved oppstart
+       useEffect(() => {
+         const saved = localStorage.getItem(storageKey);
+         if (saved) {
+           const data = JSON.parse(saved);
+           if (!checkDate || data.date === new Date().toDateString()) {
+             setIndeks(data.indeks);
+             setValgt(data.valgt);
+             setPoeng(data.poeng);
+           }
+         }
+       }, [storageKey, checkDate]);
+     
+       // Lagre state etter hvert forsøk
+       useEffect(() => {
+         if (indeks > 0 || valgt != null) {
+           localStorage.setItem(
+             storageKey,
+             JSON.stringify({
+               date: new Date().toDateString(),
+               indeks,
+               valgt,
+               poeng,
+             }),
+           );
+         }
+       }, [indeks, valgt, poeng, storageKey]);
 
     if (!gjeldende) {
         return (
             <div className="text-center">
-                <p className="text-xl font-bold">Fullført!</p>
+                <p className="text-xl font-bold text-[#a84d45]">Fullført!</p>
                 <p> 
                     Du fikk {poeng} av {sporsmaal.length} riktige.
                 </p>
@@ -53,6 +83,7 @@ function Julequiz({sporsmaal}: JulequizProps){
 
     return (
         <div className="flex flex-col gap-3">
+            <h1 className="text-center text-xl font-bold text-[#a84d45]" > Julequiz</h1>
             <p className="text-sm">
                 Spørsmål {indeks + 1} av {sporsmaal.length}
             </p>
