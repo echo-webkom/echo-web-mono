@@ -1,5 +1,5 @@
 import Julequiz from "./Julequiz";
-import type {Sporsmaal} from "./Julequiz";
+import type { Sporsmaal } from "./Julequiz";
 
 const quizSporsmaal: Array<Sporsmaal> = [
   {
@@ -29,10 +29,10 @@ const quizSporsmaal: Array<Sporsmaal> = [
   },
 ];
 
-export default function Luke02(){
-  return(
+export default function Luke02() {
+  return (
     <div>
-      <Julequiz sporsmaal={quizSporsmaal} storageKey="julekalender-luke04"/>
+      <Julequiz sporsmaal={quizSporsmaal} storageKey="julekalender-luke04" />
     </div>
   );
 }

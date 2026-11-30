@@ -1,13 +1,12 @@
-
-export default function Luke10(){
-  return(
+export default function Luke10() {
+  return (
     <div className="">
       <p>
-        GLØGG PÅ LESESALEN!!<br />
+        GLØGG PÅ LESESALEN!!
         <br />
-        <img src="/calendar/gløgg.jpg" alt="Gløgg på lesesalen!!"/>
+        <br />
+        <img src="/calendar/gløgg.jpg" alt="Gløgg på lesesalen!!" />
       </p>
-      
     </div>
   );
 }

@@ -1,7 +1,3 @@
-export default function Luke23(){
-  return(
-    <div className="">
-      
-    </div>
-  );
+export default function Luke23() {
+  return <div className=""></div>;
 }

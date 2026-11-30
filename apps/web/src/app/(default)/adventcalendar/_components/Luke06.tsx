@@ -1,14 +1,15 @@
-
-export default function Luke06(){
-  return(
+export default function Luke06() {
+  return (
     <div className="flex flex-col items-center gap-3">
-      <h1 className="flex w-full flex-col items-center font-bold text-center text-[#a84d45]">Bilde av et søtt dyr!</h1>
+      <h1 className="flex w-full flex-col items-center text-center font-bold text-[#a84d45]">
+        Bilde av et søtt dyr!
+      </h1>
       <p></p>
-      <img 
-        src="/calendar/luke06.png" 
+      <img
+        src="/calendar/luke06.png"
         alt="Ponni med nisselue og julekappe"
         className="h-auto max-h-[60dvh] w-auto max-w-full rounded-xl object-contain"
-      /> 
+      />
     </div>
   );
 }

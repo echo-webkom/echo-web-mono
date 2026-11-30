@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import ConfettiForBDay from "@/app/(default)/hjem/_components/confetti";
 import { validWord } from "@/app/(default)/for-studenter/spill/dagens-ord/_actions/validere-ord";
 import Keyboard from "@/app/(default)/for-studenter/spill/dagens-ord/_components/keyboard";
 import Row from "@/app/(default)/for-studenter/spill/dagens-ord/_components/row";
+import ConfettiForBDay from "@/app/(default)/hjem/_components/confetti";
 
 interface JuleDagensOrdProps {
   solution: string;
@@ -106,10 +106,8 @@ export default function JuleDagensOrd({
 
   return (
     <div className="flex w-full flex-col items-center text-[#8e613c]">
-     {win && <ConfettiForBDay />}
-      <h1 className="text-center text-xl font-bold text-[#a84d45]">
-          {title}
-      </h1>
+      {win && <ConfettiForBDay />}
+      <h1 className="text-center text-xl font-bold text-[#a84d45]">{title}</h1>
 
       <div className="flex h-7 items-center justify-center">
         {!isVaildWord && (
