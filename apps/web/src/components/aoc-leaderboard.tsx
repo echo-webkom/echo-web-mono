@@ -19,7 +19,7 @@ const formatStarTimestamp = (timestamp: number) => {
   });
 };
 
-const MAX_ITEMS = 10;
+const MAX_ITEMS = 16;
 
 /**
  * Display the leaderboard for echo's private Advent of Code leaderboard.
@@ -46,13 +46,13 @@ export const AocLeaderboard = async ({ className }: AocLeaderboardProps) => {
       title={`Advent of Code ${YEAR}`}
       href={LEADERBOARD_URL}
       className={cn(
-        "relative max-h-100 overflow-hidden rounded-lg border border-[#298a08] bg-[#0f0f23] p-4 font-mono text-xs text-white sm:text-sm lg:text-base w-full",
+        "relative h-full max-h-100 w-full overflow-hidden rounded-lg border border-[#298a08] bg-[#0f0f23] p-4 font-mono text-xs text-white sm:text-sm lg:text-base",
         className,
       )}
     >
-      <div className="relative h-full overflow-hidden">
+      <div className="relative flex h-full min-h-0 flex-col overflow-hidden">
         <p className="wrap-break-words mb-4 text-gray-400">
-          Bli med ved å joine {LEADERBOARD_ID}-fc78f7d2 her:{" "}
+          Bli med på {LEADERBOARD_ID}-fc78f7d2 her:{" "}
           <a
             href={`https://adventofcode.com/${YEAR}/leaderboard/private`}
             className="break-all underline"
@@ -61,19 +61,15 @@ export const AocLeaderboard = async ({ className }: AocLeaderboardProps) => {
           </a>
         </p>
 
-        <ol>
+        <ol className="flex min-h-0 flex-1 flex-wrap content-between gap-x-4 gap-y-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {rows.map((user, i) => {
-            // Calculate rank: same score as previous = same rank (omit number)
-            const prevUser = i > 0 ? rows[i - 1] : undefined;
-            const isTied = prevUser?.localScore === user.localScore;
-            const rank = isTied ? null : i + 1;
-
             return (
-              <li key={user.id} className="flex items-center gap-4">
-                <span className="w-7.5 shrink-0 text-gray-500">
-                  {rank !== null ? `${rank})` : ""}
-                </span>
-                <span className="w-10 shrink-0 text-right">{user.localScore}</span>
+              <li
+                key={user.id}
+                className="flex w-full min-w-0 items-center gap-2 lg:w-[calc(50%-0.5rem)]"
+              >
+                <span className="w-5 shrink-0 text-left text-gray-500">{i + 1}.</span>
+                <span className="w-6 shrink-0 text-left">{user.localScore}</span>
                 <div className="flex shrink-0 items-center text-base">
                   {Array.from({ length: 12 }).map((_, j) => {
                     const dayInfo = user.days[j + 1];
@@ -81,7 +77,7 @@ export const AocLeaderboard = async ({ className }: AocLeaderboardProps) => {
 
                     let tooltipText = "";
                     if (completed === 2 && dayInfo?.star1Ts && dayInfo?.star2Ts) {
-                      tooltipText = `⭐ ${formatStarTimestamp(dayInfo.star1Ts)}\n⭐⭐ ${formatStarTimestamp(dayInfo.star2Ts)}`;
+                      tooltipText = `⭐  ${formatStarTimestamp(dayInfo.star1Ts)}\n⭐⭐ ${formatStarTimestamp(dayInfo.star2Ts)}`;
                     } else if (completed === 1 && dayInfo?.star1Ts) {
                       tooltipText = `⭐ ${formatStarTimestamp(dayInfo.star1Ts)}`;
                     }
