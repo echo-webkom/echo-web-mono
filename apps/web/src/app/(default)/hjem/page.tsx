@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { getCalendarEvents } from "@/lib/calendar-events";
 import { ensureUser } from "@/lib/ensure";
 
+import { AocLeaderboard } from "../../../components/aoc-leaderboard";
 import { Banner } from "./_components/banner";
 import BirthdayBanner from "./_components/birthday-banner";
 import { ComingHappenings } from "./_components/coming-bedpres";
@@ -67,13 +68,14 @@ export default async function Home() {
             registrationCounts={registrationCounts}
             className="col-span-1 row-span-2"
           />
-          <ComingHappenings
+          {/* <ComingHappenings
             title="Bedriftpresentasjoner"
             href="/for-studenter/arrangementer?type=bedpres"
             happenings={bedpres}
             registrationCounts={registrationCounts}
             className="col-span-2 row-span-1"
-          />
+          /> */}
+          <AocLeaderboard className="col-span-2 row-span-1" />
           <Posts posts={posts} className="col-span-2 row-span-1" />
         </Container>
         <Container

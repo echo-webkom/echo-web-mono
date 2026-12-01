@@ -7,7 +7,7 @@ import (
 )
 
 const (
-	leaderboardID = "3293269"
+	leaderboardID = "5831520"
 )
 
 type AdventOfCodeService struct {

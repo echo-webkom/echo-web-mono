@@ -40,7 +40,9 @@ export default async function HomePage() {
       "Data Science":
         "https://www4.uib.no/studier/program/data-science-integrert-masterprogram-sivilingenior",
     },
-    Årsstudium: { Informatikk: "https://www4.uib.no/studier/program/informatikk-arsstudium" },
+    Årsstudium: {
+      Informatikk: "https://www4.uib.no/studier/program/informatikk-arsstudium",
+    },
   };
 
   const allPrograms = Object.entries(studieretninger).flatMap(([degree, programs]) =>

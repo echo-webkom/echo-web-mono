@@ -3,8 +3,8 @@ import { cn } from "@/utils/cn";
 
 import { unoWithAdmin } from "../api/server";
 
-export const LEADERBOARD_ID = "3293269";
-export const YEAR = "2025";
+export const LEADERBOARD_ID = "5831520";
+export const YEAR = "2026";
 export const LEADERBOARD_URL = `https://adventofcode.com/${YEAR}/leaderboard/private/view/${LEADERBOARD_ID}`;
 
 const formatStarTimestamp = (timestamp: number) => {
@@ -46,18 +46,18 @@ export const AocLeaderboard = async ({ className }: AocLeaderboardProps) => {
       title={`Advent of Code ${YEAR}`}
       href={LEADERBOARD_URL}
       className={cn(
-        "relative max-h-100 overflow-hidden rounded-lg border border-[#298a08] bg-[#0f0f23] p-4 font-mono text-xs text-white sm:text-sm lg:text-base",
+        "relative max-h-100 overflow-hidden rounded-lg border border-[#298a08] bg-[#0f0f23] p-4 font-mono text-xs text-white sm:text-sm lg:text-base w-full",
         className,
       )}
     >
       <div className="relative h-full overflow-hidden">
         <p className="wrap-break-words mb-4 text-gray-400">
-          Bli med ved å joine {LEADERBOARD_ID}-fc78f7d2 her:{" "}
+          Bli med ved å joine {LEADERBOARD_ID}-662423e3 her:{" "}
           <a
-            href="https://adventofcode.com/2025/leaderboard/private"
+            href={`https://adventofcode.com/${YEAR}/leaderboard/private`}
             className="break-all underline"
           >
-            https://adventofcode.com/2025/leaderboard/private
+            https://adventofcode.com/{YEAR}/leaderboard/private
           </a>
         </p>
 
