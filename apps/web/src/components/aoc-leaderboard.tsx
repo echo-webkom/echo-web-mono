@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 
 import { unoWithAdmin } from "../api/server";
 
-export const LEADERBOARD_ID = "5831520";
+export const LEADERBOARD_ID = "3293269";
 export const YEAR = "2026";
 export const LEADERBOARD_URL = `https://adventofcode.com/${YEAR}/leaderboard/private/view/${LEADERBOARD_ID}`;
 
@@ -52,7 +52,7 @@ export const AocLeaderboard = async ({ className }: AocLeaderboardProps) => {
     >
       <div className="relative h-full overflow-hidden">
         <p className="wrap-break-words mb-4 text-gray-400">
-          Bli med ved å joine {LEADERBOARD_ID}-662423e3 her:{" "}
+          Bli med ved å joine {LEADERBOARD_ID}-fc78f7d2 her:{" "}
           <a
             href={`https://adventofcode.com/${YEAR}/leaderboard/private`}
             className="break-all underline"
