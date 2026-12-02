@@ -4,7 +4,12 @@ import type { Sporsmaal } from "./Julequiz";
 const quizSporsmaal: Array<Sporsmaal> = [
   {
     tekst: "Hva er den nest mest avspilte julesangen?",
-    alternativer: ["Julekveldsvise - Alf Prøysen", "Mistletoe - Justin Bieber", "All I Want for Christmas Is You - Mariah Carey", "Last Christmas - Wham!"],
+    alternativer: [
+      "Julekveldsvise - Alf Prøysen",
+      "Mistletoe - Justin Bieber",
+      "All I Want for Christmas Is You - Mariah Carey",
+      "Last Christmas - Wham!",
+    ],
     riktig: 3,
   },
   {
@@ -14,7 +19,12 @@ const quizSporsmaal: Array<Sporsmaal> = [
   },
   {
     tekst: "Hvilke to språk snakket skuespillerne i «Tre nøtter til Askepott» under innspillingen?",
-    alternativer: ["slovakisk og russisk", "slovensk og tysk", "tysk og tsjekkisk", "tsjekkisk og slovakisk"],
+    alternativer: [
+      "slovakisk og russisk",
+      "slovensk og tysk",
+      "tysk og tsjekkisk",
+      "tsjekkisk og slovakisk",
+    ],
     riktig: 2,
   },
   {
@@ -23,7 +33,8 @@ const quizSporsmaal: Array<Sporsmaal> = [
     riktig: 1,
   },
   {
-    tekst: "I hvilket europeisk land er det tradisjon at en heks flyr rundt på en kost og gir gaver og godteri til snille barn i jula?",
+    tekst:
+      "I hvilket europeisk land er det tradisjon at en heks flyr rundt på en kost og gir gaver og godteri til snille barn i jula?",
     alternativer: ["Italia", "Kazakhstan", "Polen", "Brazil"],
     riktig: 0,
   },
