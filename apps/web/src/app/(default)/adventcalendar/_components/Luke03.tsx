@@ -3,9 +3,9 @@ export default function Luke03() {
     <div className="">
       <p>
         {" "}
-        Oppskrift på Havreflarn! <br />
+        <header className="text-2xl font-bold text-center text-[#a84d45]">Oppskrift på Havreflarn! </header><br />
         <br />
-        Ingredienser til 1 porsjon: <br />
+        <strong className="text-[#a84d45]" >Ingredienser til 1 porsjon: </strong><br />
         <br />
         75 g smør
         <br />
@@ -16,37 +16,37 @@ export default function Luke03() {
         <br />1 ts bakepulver
         <br />
         <br />
-        Fremgangsmåte:
+        <strong className="text-[#a84d45]" >Fremgangsmåte:</strong>
         <br />
         <br />
-        1.Forvarm stekeovnen til 200 °C. Legg bakepapir på en stekeplate.
+        <strong>1.</strong> Forvarm stekeovnen til 200 °C. Legg bakepapir på en stekeplate.
         <br />
         <br />
-        2.Smelt smør og bland med havregryn.
+        <strong>2.</strong>  Smelt smør og bland med havregryn.
         <br />
         <br />
-        3.Pisk egg og sukker til eggedosis. <br />
+        <strong>3.</strong> Pisk egg og sukker til eggedosis. <br />
         Vend inn havregrynblandingen og bakepulver.
         <br />
         <br />
-        4.Sett deigen på stekeplaten med to teskjeer.
+        <strong>4.</strong>  Sett deigen på stekeplaten med to teskjeer.
         <br /> De vil flyte utover, så ikke ha mer enn 8-10 flarn per brett.
         <br />
         <br />
-        5.Sett stekebrettet midt i ovnen og stek i 5 minutter, eller til flarnene er gylne med
+        <strong>5.</strong>  Sett stekebrettet midt i ovnen og stek i 5 minutter, eller til flarnene er gylne med
         mørkere kanter.
         <br />
         <br />
-        6.Avkjøl flarnene på papiret til de kan flyttes over på rist. <br />
+        <strong>6.</strong>  Avkjøl flarnene på papiret til de kan flyttes over på rist. <br />
         Fortsett med resten av røren til alt er stekt.
         <br /> Om du vil forme dem, så legg dem over et kjevle eller lignende mens de fortsatt er
         myke. Avkjøl helt.
         <br />
         <br />
-        7.Oppbevar havreflarn i en tett boks.
+        <strong>7.</strong>  Oppbevar havreflarn i en tett boks.
         <br />
         <br />
-        KOS DEG!
+        <strong className="text-[#a84d45]" >KOS DEG!</strong>
       </p>
     </div>
   );
