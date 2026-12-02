@@ -3,6 +3,7 @@ package external
 import (
 	"context"
 	"fmt"
+	"sort"
 	"time"
 	"uno/domain/model"
 	"uno/domain/port"
@@ -33,6 +34,7 @@ func NewAdventOfCodeClient(aoc *adventofcode.Client, logger port.Logger, redisCl
 func (c *AdventOfCodeClient) GetAdventOfCodeLeaderboard(ctx context.Context, year int, leaderboardID string) (model.AdventOfCodeLeaderboard, error) {
 	key := fmt.Sprintf("leaderboard-%d", year)
 	if leaderboard, ok := c.leaderboardCache.Get(key); ok {
+		sortAdventOfCodeLeaderboard(leaderboard)
 		return leaderboard, nil
 	}
 
@@ -81,6 +83,19 @@ func (c *AdventOfCodeClient) GetAdventOfCodeLeaderboard(ctx context.Context, yea
 		leaderboard = append(leaderboard, m)
 	}
 
+	sortAdventOfCodeLeaderboard(leaderboard)
 	c.leaderboardCache.Set(key, leaderboard, aocCacheTTL)
 	return leaderboard, nil
+}
+
+func sortAdventOfCodeLeaderboard(leaderboard model.AdventOfCodeLeaderboard) {
+	sort.Slice(leaderboard, func(i, j int) bool {
+		if leaderboard[i].LocalScore != leaderboard[j].LocalScore {
+			return leaderboard[i].LocalScore > leaderboard[j].LocalScore
+		}
+		if leaderboard[i].Name != leaderboard[j].Name {
+			return leaderboard[i].Name < leaderboard[j].Name
+		}
+		return leaderboard[i].ID < leaderboard[j].ID
+	})
 }

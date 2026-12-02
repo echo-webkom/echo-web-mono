@@ -32,7 +32,7 @@ func NewAdventOfCodeMux(logger port.Logger, aocService *service.AdventOfCodeServ
 // @Failure      500  {string}  string  "Internal Server Error"
 // @Router       /advent-of-code/leaderboard [get]
 func (a *adventOfCode) getLeaderboard(ctx *handler.Context) error {
-	leaderboard, err := a.aocService.GetAdventOfCodeLeaderboard(ctx.Context(), 2025)
+	leaderboard, err := a.aocService.GetAdventOfCodeLeaderboard(ctx.Context(), 2026)
 	if err != nil {
 		return ctx.InternalServerError()
 	}
