@@ -10,26 +10,26 @@ import Luke07 from "./Luke07";
 import Luke08 from "./Luke08";
 import Luke09 from "./Luke09";
 import Luke10 from "./Luke10";
-import Luke11 from "./Luke10";
-import Luke12 from "./Luke10";
-import Luke13 from "./Luke10";
-import Luke14 from "./Luke10";
-import Luke15 from "./Luke10";
-import Luke16 from "./Luke10";
-import Luke17 from "./Luke10";
-import Luke18 from "./Luke10";
-import Luke19 from "./Luke10";
-import Luke20 from "./Luke10";
-import Luke21 from "./Luke10";
-import Luke22 from "./Luke10";
-import Luke23 from "./Luke10";
-import Luke24 from "./Luke10";
+import Luke11 from "./Luke11";
+import Luke12 from "./Luke12";
+import Luke13 from "./Luke13";
+import Luke14 from "./Luke14";
+import Luke15 from "./Luke15";
+import Luke16 from "./Luke16";
+import Luke17 from "./Luke17";
+import Luke18 from "./Luke18";
+import Luke19 from "./Luke19";
+import Luke20 from "./Luke20";
+import Luke21 from "./Luke21";
+import Luke22 from "./Luke22";
+import Luke23 from "./Luke23";
+import Luke24 from "./Luke24";
 
 const luker: Array<ILukeEgenskaper> = [
   { dag: 11, innhold: <Luke11 />, kategori: "medium" },
   { dag: 1, innhold: <Luke01 />, kategori: "stor" },
   { dag: 23, innhold: <Luke23 />, kategori: "liten" },
-  { dag: 12, innhold: <Luke12 />, kategori: "lucia" },
+  { dag: 13, innhold: <Luke13 />, kategori: "lucia" },
   { dag: 19, innhold: <Luke19 />, kategori: "medium" },
   { dag: 22, innhold: <Luke22 />, kategori: "stor" },
   { dag: 6, innhold: <Luke06 />, kategori: "liten" },
@@ -48,7 +48,7 @@ const luker: Array<ILukeEgenskaper> = [
   { dag: 7, innhold: <Luke07 />, kategori: "liten" },
   { dag: 15, innhold: <Luke15 />, kategori: "stor" },
   { dag: 4, innhold: <Luke04 />, kategori: "stor" },
-  { dag: 13, innhold: <Luke13 />, kategori: "liten" },
+  { dag: 12, innhold: <Luke12 />, kategori: "liten" },
   { dag: 24, innhold: <Luke24 />, kategori: "julaften" },
 ];
 
