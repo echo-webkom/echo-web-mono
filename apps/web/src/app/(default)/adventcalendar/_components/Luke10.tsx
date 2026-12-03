@@ -1,6 +1,6 @@
 export default function Luke10() {
   return (
-    <div className="">
+    <div className="text-center text-2xl font-bold text-[#a84d45]">
       <p>
         GLØGG PÅ LESESALEN!!
         <br />
