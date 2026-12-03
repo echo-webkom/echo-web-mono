@@ -1,6 +1,3 @@
-import EksternLenke from "./EksternLenke";
-
-
 export default function Luke13() {
   return (
     <div className="flex flex-col items-center gap-3">
