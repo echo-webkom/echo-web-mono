@@ -1195,10 +1195,9 @@ class AdventOfCodeApi {
   }
 
   async leaderboard() {
-    return await this.client.requestJson<Array<AdventOfCodeRow>>(
-      "GET",
-      `advent-of-code/leaderboard`,
-    );
+    return await this.client
+      .requestJson<Array<AdventOfCodeRow>>("GET", `advent-of-code/leaderboard`)
+      .catch(() => []); // Don't crash the whole site pls
   }
 }
 

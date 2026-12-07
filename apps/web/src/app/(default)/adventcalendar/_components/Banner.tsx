@@ -74,7 +74,8 @@ function hentMelding(dato: Date): ReactNode {
       Husk Hyggkom sin julekalender på lesesalen (programmerbar) kl {KLOKKESLETT} i dag!
       {sponsor && (
         <>
-          {" "}Premien er sponset av <strong>{sponsor}</strong>!
+          {" "}
+          Premien er sponset av <strong>{sponsor}</strong>!
         </>
       )}
       {nesteTekst}
@@ -83,9 +84,5 @@ function hentMelding(dato: Date): ReactNode {
 }
 
 export function Banner({ dato = new Date() }: BannerProps) {
-  return (
-    <header className="bg-[#a84d45] p-4 font-semibold text-white">
-      {hentMelding(dato)}
-    </header>
-  );
+  return <header className="bg-[#a84d45] p-4 font-semibold text-white">{hentMelding(dato)}</header>;
 }
