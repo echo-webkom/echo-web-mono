@@ -13,7 +13,7 @@ const sponsorer: Record<number, string> = {
   2: "Pro Padle Paradis",
   3: "Fangene på Fortet",
   4: "Paint on Pots Bergen",
-  7: "Smykkbar Bergen",
+  7: "Smykbar Bergen",
   8: "Splitt Lagunen Bowling",
   9: "Hekkan Bergen",
 };
