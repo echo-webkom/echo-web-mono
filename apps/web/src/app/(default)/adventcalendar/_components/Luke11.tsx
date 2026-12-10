@@ -4,6 +4,7 @@ import type { Sporsmaal } from "./Julequiz";
 const quizSporsmaal: Array<Sporsmaal> = [
   {
     tekst: "Hva er den nest mest avspilte julesangen?",
+
     alternativer: [
       "Julekveldsvise - Alf Prøysen",
       "Mistletoe - Justin Bieber",
