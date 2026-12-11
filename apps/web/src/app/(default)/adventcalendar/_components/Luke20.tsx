@@ -1,3 +1,5 @@
+import JuleDagensOrd from "./JuleDagensOrd";
+
 export default function Luke20() {
-  return <div className=""></div>;
+  return <JuleDagensOrd solution="engel" storageKey="luke-20" />;
 }
